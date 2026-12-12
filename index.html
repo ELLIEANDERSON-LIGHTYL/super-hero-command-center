@@ -193,54 +193,48 @@
 
   /* PAPER SHEET STYLING */
   .paper-sheet{
-    background:#fff;color:#1e1024;border-radius:16px;padding:28px 28px 32px;
+    background:#fff;color:#1e1024;border-radius:16px;padding:26px 26px 30px;
     box-shadow:0 16px 44px rgba(43,10,51,.14);border:1px solid #f4d8e8;
     margin-bottom:22px;
   }
-  /* LETTERHEAD BANNER */
-  .lh-banner{
-    width:100%;border-radius:12px;overflow:hidden;margin-bottom:10px;
-    background:linear-gradient(125deg,#120726 0%,#2b0d4e 48%,#5e176e 78%,#1a1b54 100%);
-    color:#fff;position:relative;border:1px solid #3c1863;
-  }
-  .lh-banner img{width:100%;display:block;max-height:175px;object-fit:cover}
-  .lh-fallback{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    padding:18px 22px;flex-wrap:wrap;
-  }
-  .lh-crest{
-    width:68px;height:68px;flex:0 0 68px;border-radius:16px;
-    background:radial-gradient(circle at 30% 25%,#ff75be,#7b2ff7 65%,#112a8a);
-    border:2px solid #59f3c3;display:grid;place-items:center;text-align:center;
-    box-shadow:0 0 24px rgba(255,79,163,.5);
-  }
-  .lh-crest b{font-size:28px;letter-spacing:-.04em;line-height:1;color:#fff}
-  .lh-crest small{display:block;font-size:6px;letter-spacing:.14em;margin-top:3px;color:#a8ffea}
-  .lh-text{flex:1;min-width:200px}
-  .lh-text h3{font-size:21px;letter-spacing:.11em;font-weight:900;line-height:1.05}
-  .lh-text .lh-sub{font-size:9px;letter-spacing:.18em;color:#f7b8e0;font-weight:800;margin-top:4px}
-  .lh-text .lh-tag{font-size:12px;color:#fff;margin-top:5px;font-weight:500}
-  .lh-contact-stack{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11.5px;font-weight:800}
-  .lh-author{color:#fff;font-size:12.5px;letter-spacing:.04em}
-  .lh-email{color:#ffd6ec}
-  .lh-phone{color:#a8ffea;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
 
-  .lh-header-bar{
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
-    background:#fdf5fa;border:1px solid #ebd0e2;border-radius:10px;
-    padding:8px 12px;margin-bottom:14px;font-size:11.5px;font-weight:800;color:#2b0a33;
+  /* FORMAL EXECUTIVE / EMAIL LETTERHEAD BLOCK */
+  .lh-exec-header{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center;
+    background:linear-gradient(125deg,#130728 0%,#290c4a 55%,#4f1463 100%);
+    color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;
+    border:1px solid #3c1863;
   }
-  .lh-header-bar span b{color:#9e1969}
+  .lh-left-block{
+    border-left:3px solid var(--mint);padding-left:11px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .lh-name{font-size:15px;font-weight:900;letter-spacing:.06em;color:#fff}
+  .lh-role{font-size:10.5px;font-weight:700;color:#f7b8e0;letter-spacing:.04em;margin-bottom:3px}
+  .lh-line{font-size:11px;font-weight:600;color:#f4e8f8;line-height:1.38}
+  .lh-line b{color:#a8ffea;font-weight:800}
+  .lh-right-banner{
+    border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+    background:#0d051a;
+  }
+  .lh-right-banner img{width:100%;height:108px;object-fit:cover;display:block}
+  .lh-right-fallback{
+    height:108px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(circle at 20% 20%,rgba(255,79,163,.35),rgba(20,9,45,.95) 75%);
+  }
+  .lh-right-fallback .brand-big{font-size:13px;font-weight:900;letter-spacing:.12em;color:#fff}
+  .lh-right-fallback .brand-sub{font-size:8.5px;letter-spacing:.16em;color:#a8ffea;font-weight:800;margin-top:3px}
+  .lh-right-fallback .brand-tag{font-size:10px;color:#f7b8e0;margin-top:4px;line-height:1.3}
 
   .lh-meta-strip{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    font-size:11.5px;color:#5a3350;border-bottom:2px solid #2b0a33;
-    padding-bottom:10px;margin-bottom:18px;font-weight:700;
+    font-size:11px;color:#5a3350;border-bottom:2px solid #2b0a33;
+    padding-bottom:8px;margin-bottom:16px;font-weight:700;
   }
-  .prop-title{font-size:22px;font-weight:900;line-height:1.15;letter-spacing:-.01em;color:#1e0a26;text-transform:uppercase}
+  .prop-title{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:-.01em;color:#1e0a26;text-transform:uppercase}
   .prop-prep{font-size:11px;font-weight:900;letter-spacing:.14em;color:#8a236b;margin:6px 0 12px;text-transform:uppercase}
-  .prop-intro{font-size:13px;line-height:1.58;color:#38223d;margin-bottom:16px}
-  .prop-h4{font-size:12.5px;font-weight:900;letter-spacing:.1em;color:#2b0a33;margin:16px 0 9px;text-transform:uppercase}
+  .prop-intro{font-size:13px;line-height:1.58;color:#38223d;margin-bottom:15px}
+  .prop-h4{font-size:12px;font-weight:900;letter-spacing:.1em;color:#2b0a33;margin:15px 0 8px;text-transform:uppercase}
 
   .prop-grid-2{
     display:grid;grid-template-columns:1fr 1fr;border:1px solid #e6cde0;border-radius:10px;overflow:hidden;
@@ -273,7 +267,7 @@
   .callout-bar span{font-size:11.5px;color:#5a3350;font-weight:600}
 
   .sheet-footer{
-    margin-top:18px;padding-top:10px;border-top:1.5px solid #2ee6a8;
+    margin-top:16px;padding-top:10px;border-top:1.5px solid #2ee6a8;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:800;color:#4a2b52;
   }
 
@@ -286,12 +280,12 @@
   footer{max-width:760px;margin:20px auto 0;text-align:center;font-size:12px;color:#7a5570;line-height:1.6}
   footer a{color:var(--purple);font-weight:800}
 
-  @media(max-width:560px){
+  @media(max-width:600px){
+    .lh-exec-header{grid-template-columns:1fr}
     .nav-tabs{grid-template-columns:repeat(2,1fr)}
     .contacts,.prop-grid-2,.insert-grid{grid-template-columns:1fr}
     .prop-cell{border-right:0}
     .paper-sheet{padding:18px 16px}
-    .lh-contact-stack{align-items:flex-start}
   }
 
   /* =========================================================
@@ -310,7 +304,7 @@
       padding:0.35in 0.4in !important;margin:0 !important;page-break-after:always;
     }
     .paper-sheet:last-child{page-break-after:auto}
-    .lh-banner,.lh-header-bar,.pkg-name,.bonus-box,.callout-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .lh-exec-header,.pkg-name,.bonus-box,.callout-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -334,12 +328,12 @@
     <div class="dots"><span class="dot mint"></span><span class="dot pink"></span></div>
     <div class="hero-flex">
       <div class="logo-box">
-        <img src="logo.png" alt="Consummate Advances Crest" onerror="this.style.display='none';document.getElementById('smFallback').style.display='grid'">
+        <img src="calogo.png" alt="Consummate Advances Crest" onerror="this.style.display='none';document.getElementById('smFallback').style.display='grid'">
         <div class="logo-fallback-sm" id="smFallback"><div>CA<small>ADVANCES</small></div></div>
       </div>
       <div class="hero-meta">
         <div class="eyebrow">PERSONAL BUSINESS COMMAND CENTER</div>
-        <h1>CHANTELLE ANDERSON</h1>
+        <h1>ELLIE ANDERSON</h1>
         <div class="role">Founder &amp; Creative Strategist • Calm, Repeatable Daily Execution</div>
       </div>
     </div>
@@ -399,34 +393,27 @@
 
       <!-- SHEET 1: MAIN CLIENT PROPOSAL -->
       <article class="paper-sheet" id="sheet-proposal">
-        <div class="lh-banner">
-          <!-- Upload your banner image as letterhead.png in GitHub; falls back cleanly if missing -->
-          <img src="letterhead.png" alt="Consummate Advances Client Proposal Letterhead" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lh-fallback" style="display:none">
-            <div class="lh-crest"><div><b>CA</b><small>CONSUMMATE ADVANCES</small></div></div>
-            <div class="lh-text">
-              <h3>CONSUMMATE ADVANCES</h3>
-              <div class="lh-sub">CLIENT PROPOSAL • DIGITAL GROWTH • STRATEGIC PARTNERSHIP</div>
-              <div class="lh-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
-            </div>
-            <div class="lh-contact-stack">
-              <span class="lh-author">Chantelle Anderson</span>
-              <span class="lh-email">Sendandprintgr@gmail.com</span>
-              <span class="lh-phone">Phone: 616-448-1583</span>
+        <header class="lh-exec-header">
+          <div class="lh-left-block">
+            <div class="lh-name">ELLIE ANDERSON</div>
+            <div class="lh-role">Founder &amp; Creative Strategist • Consummate Advances</div>
+            <div class="lh-line"><b>Email:</b> Sendandprintgr@gmail.com</div>
+            <div class="lh-line"><b>Phone:</b> 616-448-1583</div>
+            <div class="lh-line"><b>Social:</b> @sendandprintgr • Grand Rapids, MI</div>
+          </div>
+          <div class="lh-right-banner">
+            <img src="932879152_1190389473524742_7308685880768074642_n.jpeg" alt="Consummate Advances Client Proposal Banner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="lh-right-fallback" style="display:none">
+              <div class="brand-big">CONSUMMATE ADVANCES</div>
+              <div class="brand-sub">CLIENT PROPOSAL • DIGITAL GROWTH</div>
+              <div class="brand-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
             </div>
           </div>
-        </div>
-
-        <div class="lh-header-bar">
-          <span><b>Prepared By:</b> Chantelle Anderson</span>
-          <span><b>Email:</b> Sendandprintgr@gmail.com</span>
-          <span><b>Phone:</b> 616-448-1583</span>
-        </div>
+        </header>
 
         <div class="lh-meta-strip">
-          <span>Founder &amp; Creative Strategist • Consummate Advances</span>
-          <span>@sendandprintgr • Grand Rapids, MI</span>
-          <span class="js-date">December 2026</span>
+          <span>Consummate Advances • Grand Rapids, MI</span>
+          <span>Prepared: <span class="js-date">December 2026</span></span>
         </div>
 
         <div class="prop-title">Turn Everyday Grocery Shoppers Into Repeat Regulars—With One Scan</div>
@@ -488,39 +475,34 @@
         </p>
 
         <div class="sheet-footer">
-          <span>CHANTELLE ANDERSON • CONSUMMATE ADVANCES</span>
+          <span>ELLIE ANDERSON • CONSUMMATE ADVANCES</span>
           <span>Sendandprintgr@gmail.com • 616-448-1583</span>
         </div>
       </article>
 
       <!-- SHEET 2: DIGITAL GROWTH ADDENDUM -->
       <article class="paper-sheet" id="sheet-addendum">
-        <div class="lh-banner">
-          <img src="letterhead.png" alt="Consummate Advances Digital Growth Addendum Letterhead" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lh-fallback" style="display:none">
-            <div class="lh-crest"><div><b>CA</b><small>CONSUMMATE ADVANCES</small></div></div>
-            <div class="lh-text">
-              <h3>CONSUMMATE ADVANCES</h3>
-              <div class="lh-sub">DIGITAL GROWTH ADDENDUM • STRATEGY &amp; ROLLOUT</div>
-              <div class="lh-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
-            </div>
-            <div class="lh-contact-stack">
-              <span class="lh-author">Chantelle Anderson</span>
-              <span class="lh-email">Sendandprintgr@gmail.com</span>
-              <span class="lh-phone">Phone: 616-448-1583</span>
+        <header class="lh-exec-header">
+          <div class="lh-left-block">
+            <div class="lh-name">ELLIE ANDERSON</div>
+            <div class="lh-role">Founder &amp; Creative Strategist • Consummate Advances</div>
+            <div class="lh-line"><b>Email:</b> Sendandprintgr@gmail.com</div>
+            <div class="lh-line"><b>Phone:</b> 616-448-1583</div>
+            <div class="lh-line"><b>Social:</b> @sendandprintgr • Grand Rapids, MI</div>
+          </div>
+          <div class="lh-right-banner">
+            <img src="932879152_1190389473524742_7308685880768074642_n.jpeg" alt="Consummate Advances Digital Growth Addendum Banner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="lh-right-fallback" style="display:none">
+              <div class="brand-big">CONSUMMATE ADVANCES</div>
+              <div class="brand-sub">DIGITAL GROWTH ADDENDUM</div>
+              <div class="brand-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
             </div>
           </div>
-        </div>
-
-        <div class="lh-header-bar">
-          <span><b>Prepared By:</b> Chantelle Anderson</span>
-          <span><b>Email:</b> Sendandprintgr@gmail.com</span>
-          <span><b>Phone:</b> 616-448-1583</span>
-        </div>
+        </header>
 
         <div class="lh-meta-strip">
           <span>Digital Growth Addendum • Prepared for <span class="js-client-full">Rodriguez Supermarket</span></span>
-          <span>@sendandprintgr • Grand Rapids, MI</span>
+          <span><span class="js-date">December 2026</span></span>
         </div>
 
         <div class="prop-title">More Ways for <span class="js-client-short">Rodriguez</span> to Reach Customers</div>
@@ -557,11 +539,11 @@
 
         <div class="callout-bar">
           <strong>LET'S START WITH ONE LOCATION — THEN GROW FROM THERE.</strong>
-          <span>Chantelle Anderson • Consummate Advances | Growth Is a Strategy. Let's Build Yours. • 616-448-1583 • Sendandprintgr@gmail.com</span>
+          <span>Ellie Anderson • Consummate Advances | Growth Is a Strategy. Let's Build Yours. • 616-448-1583 • Sendandprintgr@gmail.com</span>
         </div>
 
         <div class="sheet-footer">
-          <span>CHANTELLE ANDERSON • CONSUMMATE ADVANCES</span>
+          <span>ELLIE ANDERSON • CONSUMMATE ADVANCES</span>
           <span>Sendandprintgr@gmail.com • 616-448-1583</span>
         </div>
       </article>
@@ -570,8 +552,8 @@
       <article class="paper-sheet" id="sheet-insert">
         <div class="insert-card">
           <div class="lh-meta-strip" style="margin-bottom:12px">
-            <span><b>Chantelle Anderson</b> • Consummate Advances</span>
-            <span>Sendandprintgr@gmail.com • 616-448-1583</span>
+            <span><b>Ellie Anderson</b> • Consummate Advances</span>
+            <span>Sendandprintgr@gmail.com • 616-448-1583 • @sendandprintgr</span>
           </div>
           <div class="prop-title" style="font-size:18px">Thank You for Your Order, <span class="js-client-full">Rodriguez Supermarket</span>!</div>
           <p class="prop-intro" style="margin-top:6px;margin-bottom:10px">
@@ -589,7 +571,7 @@
             <div>
               <b>Need Reprints, New Specials, or Add-Ons?</b>
               <ul class="addendum-list">
-                <li><b>Contact:</b> Chantelle Anderson</li>
+                <li><b>Contact:</b> Ellie Anderson</li>
                 <li><b>Email:</b> Sendandprintgr@gmail.com</li>
                 <li><b>Text / Call:</b> 616-448-1583</li>
                 <li><b>Instagram:</b> @sendandprintgr</li>
@@ -716,7 +698,7 @@
   </div>
 
   <footer class="no-print">
-    © 2026 Consummate Advances • Chantelle Anderson Personal Command Center<br>
+    © 2026 Consummate Advances • Ellie Anderson Personal Command Center<br>
     <a href="https://instagram.com/sendandprintgr" target="_blank" rel="noopener">@sendandprintgr</a> •
     <a href="mailto:Sendandprintgr@gmail.com">Sendandprintgr@gmail.com</a> • 616-448-1583 • Grand Rapids, MI
   </footer>

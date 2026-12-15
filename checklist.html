@@ -3,82 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My 2-9PM Checklist — Super Hero Command Center</title>
+<title>Ellie's Daily Business Flow — Consummate Advances</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#0f0e1e;color:#fff;font-family:Arial,sans-serif;padding:24px 18px 60px}
   .wrap{max-width:700px;margin:0 auto}
   a{color:#e9a8e8}
   .eyebrow{letter-spacing:.3em;font-size:11px;color:#e9a8e8;font-weight:800}
-  h1{font-family:Georgia,serif;font-size:44px;line-height:1;margin:12px 0 8px}
+  h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,48px);line-height:1;margin:12px 0 8px}
   h1 i{color:#e9a8e8}
-  .sub{color:#ddd;line-height:1.5;margin-bottom:20px}
+  .sub{color:#ddd;line-height:1.5;margin-bottom:14px}
+  .hours{background:#ffffff12;border:1px solid #e9a8e855;border-radius:16px;padding:14px;margin:16px 0}
+  .hours b{color:#e9a8e8}
   .bar{background:#ffffff22;border-radius:999px;height:14px;overflow:hidden;margin:12px 0 6px}
-  #fill{background:#e9a8e8;height:100%;width:0%}
-  #count{font-size:13px;letter-spacing:.1em;color:#e9a8e8;margin-bottom:22px}
-  .card{background:linear-gradient(180deg,#2a2745,#1a1830);border:1px solid #e9a8e855;border-radius:20px;padding:20px;margin-bottom:16px}
-  .card h2{font-family:Georgia,serif;font-size:22px;margin-bottom:12px}
-  .card h2 span{color:#e9a8e8;font-size:13px;font-family:Arial,sans-serif;letter-spacing:.15em}
-  label{display:flex;gap:12px;align-items:flex-start;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:13px;margin-bottom:10px;cursor:pointer}
+  #fill{background:#e9a8e8;height:100%;width:0%;transition:width .2s}
+  #count{font-size:13px;letter-spacing:.06em;color:#e9a8e8;margin-bottom:22px}
+  .card{background:linear-gradient(180deg,#2a2745,#1a1830);border:1px solid #e9a8e855;border-radius:20px;padding:18px;margin-bottom:14px}
+  .card h2{font-family:Georgia,serif;font-size:21px;margin-bottom:5px}
+  .time{color:#e9a8e8;font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+  label{display:flex;gap:12px;align-items:flex-start;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:12px;margin-bottom:9px;cursor:pointer;line-height:1.4}
   label.done{opacity:.6;text-decoration:line-through}
-  input{width:22px;height:22px;accent-color:#e9a8e8;margin-top:2px}
+  input{width:21px;height:21px;flex:0 0 21px;accent-color:#e9a8e8;margin-top:1px}
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-  button{border-radius:999px;padding:13px 20px;font-weight:800;letter-spacing:.1em;font-size:12px;cursor:pointer;border:1px solid #e9a8e8}
+  button{border-radius:999px;padding:13px 18px;font-weight:800;letter-spacing:.06em;font-size:12px;cursor:pointer;border:1px solid #e9a8e8}
   .pink{background:#e9a8e8;color:#1a0f1e;border:none}
   .ghost{background:transparent;color:#fff}
+  .note{font-size:13px;color:#ddd;line-height:1.5;margin-top:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a href="index.html">← Back to Command Center</a>
-  <div class="eyebrow" style="margin-top:16px">TECH · PRINT · DESIGN · STRATEGY</div>
-  <h1>My 2-9PM <i>Checklist</i></h1>
-  <p class="sub">Tick it as you go, Ellie. It saves by itself — even if you close it.</p>
+  <div class="eyebrow" style="margin-top:16px">CONSUMMATE ADVANCES • ELLIE ANDERSON</div>
+  <h1>My Daily <i>Business Flow</i></h1>
+  <p class="sub">A simple checklist for steady progress. Complete the blocks in order, take breaks when needed, and stop when the focused work is done.</p>
+  <div class="hours"><b>Business availability:</b> Monday–Friday, 9:00 AM–8:00 PM.<br><b>Closed:</b> Saturday and Sunday.<br><b>Daily focus:</b> 3–4 hours of planned work. The availability window is not a 11-hour shift.</div>
   <div class="bar"><div id="fill"></div></div>
   <div id="count">0 of 0 done</div>
+
   <div class="card">
-    <h2>2:00 PM — START CLEAN <span>POSTER 1</span></h2>
-    <label><input type="checkbox" data-id="c1"> Open desk, water, charger</label>
-    <label><input type="checkbox" data-id="c2"> Look at today's list</label>
-    <label><input type="checkbox" data-id="c3"> Pick 1 big win for today</label>
+    <h2>01 — Open the desk + choose today's win</h2><div class="time">9:00–9:15 AM • 15 MIN</div>
+    <label><input type="checkbox" data-id="d1a"> Get water and set up the desk.</label>
+    <label><input type="checkbox" data-id="d1b"> Open the Command Center and check today's deadlines.</label>
+    <label><input type="checkbox" data-id="d1c"> Choose one main win for today.</label>
   </div>
   <div class="card">
-    <h2>4:00 PM — BUILD + PRINT <span>POSTER 2</span></h2>
-    <label><input type="checkbox" data-id="c4"> Make QR code / flyer / design</label>
-    <label><input type="checkbox" data-id="c5"> Check it looks pretty + prints clean</label>
-    <label><input type="checkbox" data-id="c6"> Save it + send it</label>
+    <h2>02 — Money + paperwork</h2><div class="time">9:15–9:45 AM • 30 MIN</div>
+    <label><input type="checkbox" data-id="d2a"> Record payments received and what each payment belongs to.</label>
+    <label><input type="checkbox" data-id="d2b"> File receipts, payment confirmations, and expense records.</label>
+    <label><input type="checkbox" data-id="d2c"> Update amounts owed, deposits, and order paperwork.</label>
   </div>
   <div class="card">
-    <h2>6:30 PM — POST + CONNECT <span>POSTER 3</span></h2>
-    <label><input type="checkbox" data-id="c7"> Post it</label>
-    <label><input type="checkbox" data-id="c8"> Reply to 1 person</label>
-    <label><input type="checkbox" data-id="c9"> Tag it right</label>
+    <h2>03 — Find qualified leads</h2><div class="time">9:45–10:30 AM • 45 MIN</div>
+    <label><input type="checkbox" data-id="d3a"> Research businesses that could use QR codes, print, or digital setup.</label>
+    <label><input type="checkbox" data-id="d3b"> Add good prospects and their contact details to the Lead Tracker.</label>
+    <label><input type="checkbox" data-id="d3c"> Write down each lead's need and next step. Stop researching when the timer ends.</label>
   </div>
   <div class="card">
-    <h2>9:00 PM — CLOSE LIKE A HERO <span>POSTER 4</span></h2>
-    <label><input type="checkbox" data-id="c10"> Save everything</label>
-    <label><input type="checkbox" data-id="c11"> Shut down + tidy desk</label>
-    <label><input type="checkbox" data-id="c12"> Leave tomorrow a gift</label>
+    <h2>04 — Three new contacts</h2><div class="time">10:30–10:50 AM • 20 MIN</div>
+    <label><input type="checkbox" data-id="d4a"> Send one personal introduction to a qualified prospect.</label>
+    <label><input type="checkbox" data-id="d4b"> Send a second personal introduction.</label>
+    <label><input type="checkbox" data-id="d4c"> Send a third personal introduction and log all three.</label>
   </div>
+  <div class="card">
+    <h2>05 — Follow up</h2><div class="time">10:50–11:10 AM • 20 MIN</div>
+    <label><input type="checkbox" data-id="d5a"> Reply to interested people and messages that need an answer.</label>
+    <label><input type="checkbox" data-id="d5b"> Follow up only where a follow-up is due or promised.</label>
+    <label><input type="checkbox" data-id="d5c"> Update each lead's status and next follow-up date.</label>
+  </div>
+  <div class="card">
+    <h2>06 — One customer deliverable</h2><div class="time">11:10 AM–12:10 PM • 60 MIN</div>
+    <label><input type="checkbox" data-id="d6a"> Choose the highest-priority paid order or approved client task.</label>
+    <label><input type="checkbox" data-id="d6b"> Check QR links and scan-test the code or proof.</label>
+    <label><input type="checkbox" data-id="d6c"> Get customer approval before printing.</label>
+    <label><input type="checkbox" data-id="d6d"> Save the final files in that client's folder and update the order.</label>
+  </div>
+  <div class="card">
+    <h2>07 — Marketing + tech limit</h2><div class="time">12:10–12:25 PM • 15 MIN</div>
+    <label><input type="checkbox" data-id="d7a"> Share one helpful tip, finished example, or business update.</label>
+    <label><input type="checkbox" data-id="d7b"> Respond to genuine inquiries.</label>
+    <label><input type="checkbox" data-id="d7c"> Keep website and tech changes to 15 minutes; park extra ideas.</label>
+  </div>
+  <div class="card">
+    <h2>08 — Close the desk + tomorrow's first move</h2><div class="time">12:25–12:40 PM • 15 MIN</div>
+    <label><input type="checkbox" data-id="d8a"> File customer work and update order and lead statuses.</label>
+    <label><input type="checkbox" data-id="d8b"> Confirm money records and receipts are saved.</label>
+    <label><input type="checkbox" data-id="d8c"> Note today's progress and move unfinished tasks forward.</label>
+    <label><input type="checkbox" data-id="d8d"> Write tomorrow's first action, tidy the desk, and stop.</label>
+  </div>
+
   <div class="btns">
-    <button class="pink" onclick="document.querySelectorAll('input').forEach(b=>b.checked=true);save()">✨ CHECK ALL DONE</button>
-    <button class="ghost" onclick="localStorage.removeItem('hero-checklist');document.querySelectorAll('input').forEach(b=>b.checked=false);save()">RESET FOR TOMORROW</button>
+    <button class="pink" onclick="document.querySelectorAll('input[type=checkbox]').forEach(b=>b.checked=true);save()">✨ CHECK ALL DONE</button>
+    <button class="ghost" onclick="resetChecklist()">RESET FOR NEXT WORKDAY</button>
   </div>
-  <p class="sub" style="margin-top:16px">Your checks live only on your MacBook. No one else sees them.</p>
+  <p class="note">Your checklist saves on this device. These are suggested time blocks, not a rigid schedule. If a customer deadline changes the order, handle the urgent commitment and return to the next unfinished block.</p>
 </div>
 <script>
+  const storageKey='ca-daily-flow-v2';
   function save(){
-    let data={};
-    document.querySelectorAll('input').forEach(b=>{data[b.dataset.id]=b.checked; b.closest('label').classList.toggle('done',b.checked)});
-    localStorage.setItem('hero-checklist', JSON.stringify(data));
-    let all=document.querySelectorAll('input').length;
-    let done=document.querySelectorAll('input:checked').length;
-    document.getElementById('fill').style.width=(done/all*100)+'%';
-    document.getElementById('count').textContent=done+' of '+all+' done — You got this, Ellie!';
+    const data={};
+    const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+    boxes.forEach(b=>{data[b.dataset.id]=b.checked;b.closest('label').classList.toggle('done',b.checked)});
+    localStorage.setItem(storageKey,JSON.stringify(data));
+    const done=boxes.filter(b=>b.checked).length;
+    document.getElementById('fill').style.width=(done/boxes.length*100)+'%';
+    document.getElementById('count').textContent=done+' of '+boxes.length+' tasks complete';
   }
-  let saved=JSON.parse(localStorage.getItem('hero-checklist')||'{}');
-  document.querySelectorAll('input').forEach(b=>{ if(saved[b.dataset.id]) b.checked=true; });
-  document.querySelectorAll('input').forEach(b=>b.addEventListener('change',save));
+  function resetChecklist(){
+    localStorage.removeItem(storageKey);
+    document.querySelectorAll('input[type=checkbox]').forEach(b=>b.checked=false);
+    save();
+  }
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  document.querySelectorAll('input[type=checkbox]').forEach(b=>{
+    b.checked=!!saved[b.dataset.id];
+    b.addEventListener('change',save);
+  });
   save();
 </script>
 </body>

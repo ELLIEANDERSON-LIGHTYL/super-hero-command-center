@@ -14,848 +14,296 @@
     --plum:#6b2a5a;
     --mint:#2ee6a8;
     --blue:#2b3fd6;
-    --card:#fff7fb;
+    --card:rgba(255,247,251,0.90);
     --line:#ffd6e9;
     --text:#2b0a33;
   }
+
+  /* FLOWING WHITE ROSES FULL-SCREEN BACKGROUND */
+  .roses-bg{
+    position:fixed;
+    inset:-4%;
+    z-index:-2;
+    background-image:url('937706955_1224103533516089_7774903202328332447_n.jpg');
+    background-size:cover;
+    background-position:center;
+    animation:rosesFlow 26s ease-in-out infinite alternate;
+    transform-origin:center;
+  }
+  .roses-veil{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(180deg,rgba(255,242,249,0.78) 0%,rgba(255,230,244,0.82) 45%,rgba(247,214,236,0.86) 100%);
+    backdrop-filter:blur(3px);
+  }
+  @keyframes rosesFlow{
+    0%{transform:scale(1.03) translate3d(0px,0px,0)}
+    50%{transform:scale(1.08) translate3d(-1.5%,-1.2%,0)}
+    100%{transform:scale(1.04) translate3d(1.5%,1%,0)}
+  }
+
   body{
     font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,#ffd6ec 0%,#ffe9f4 32%,#f9d8ec 62%,#ffc8e6 100%);
     color:var(--text);
     min-height:100vh;
-    padding:14px 12px 44px;
+    padding:14px 12px 48px;
+    background:#ffeef7;
   }
-  .wrap{max-width:760px;margin:0 auto}
+  .wrap{max-width:780px;margin:0 auto}
+
+  /* LOGIN GATE */
+  #authGate{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(43,10,51,0.45);
+    backdrop-filter:blur(10px);
+  }
+  .auth-card{
+    width:100%;
+    max-width:400px;
+    background:rgba(255,248,252,0.95);
+    border:1.5px solid #f5b8da;
+    border-radius:26px;
+    padding:28px 24px;
+    box-shadow:0 24px 60px rgba(43,10,51,0.35);
+    text-align:center;
+  }
+  .auth-logo{
+    width:96px;
+    height:96px;
+    object-fit:contain;
+    margin:0 auto 10px;
+    display:block;
+    filter:drop-shadow(0 6px 14px rgba(255,79,163,0.35));
+  }
+  .auth-kicker{
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin-bottom:4px;
+  }
+  .auth-card h1{
+    font-size:24px;
+    font-weight:900;
+    color:var(--purple);
+    margin-bottom:6px;
+  }
+  .auth-sub{
+    font-size:13px;
+    color:var(--plum);
+    margin-bottom:18px;
+    line-height:1.45;
+  }
+  .auth-field{
+    text-align:left;
+    margin-bottom:12px;
+  }
+  .auth-field label{
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    color:var(--plum);
+    margin-bottom:4px;
+  }
+  .auth-field input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:14px;
+    border:1.5px solid #f3b8d9;
+    background:#fff;
+    font-size:15px;
+    font-weight:700;
+    color:var(--purple);
+    outline:none;
+  }
+  .auth-field input:focus{
+    border-color:var(--pink);
+    box-shadow:0 0 0 3px rgba(255,79,163,0.16);
+  }
+  .auth-remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--plum);
+    margin:4px 0 16px;
+    cursor:pointer;
+  }
+  .auth-remember input{accent-color:var(--pink);width:16px;height:16px}
+  .auth-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,#2b0a33 0%,#581668 100%);
+    color:#fff;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:.4px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(43,10,51,0.28);
+  }
+  .auth-err{
+    color:#d92662;
+    font-size:12px;
+    font-weight:800;
+    margin-top:10px;
+    display:none;
+  }
 
   /* TOP BAR */
   .topbar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
-    border:1px solid #fff;border-radius:999px;padding:10px 12px 10px 14px;
-    box-shadow:0 10px 30px rgba(43,10,51,.12);
-    position:sticky;top:10px;z-index:30;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;box-shadow:0 8px 24px rgba(43,10,51,.10);
+    margin-bottom:14px;position:sticky;top:10px;z-index:50;
   }
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .mini-logo{
-    width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#fff;
-    display:grid;place-items:center;overflow:hidden;border:1px solid #ffd6e9;
-    font-weight:900;font-size:16px;
+  .brand-pill{display:flex;align-items:center;gap:9px;font-weight:800;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--purple)}
+  .brand-pill img{width:28px;height:28px;object-fit:contain;border-radius:50%}
+  .top-actions{display:flex;align-items:center;gap:6px}
+  .book-pill,.lock-pill{
+    background:var(--purple);color:#fff;text-decoration:none;border:none;
+    font-size:11px;font-weight:800;padding:8px 13px;border-radius:999px;
+    letter-spacing:.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;
   }
-  .mini-logo span{background:linear-gradient(135deg,#ff4fa3,#7b2ff7);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .brand b{font-size:13px;letter-spacing:.16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .top-actions{display:flex;gap:8px;align-items:center}
-  .pill-btn{
-    background:var(--purple);color:#fff;border:0;border-radius:999px;
-    padding:10px 15px;font-weight:800;letter-spacing:.06em;font-size:12px;
-    cursor:pointer;white-space:nowrap;transition:transform .15s ease;
-  }
-  .pill-btn:hover{transform:translateY(-1px)}
-  .pill-btn.pink{background:var(--pink);color:#fff}
+  .lock-pill{background:#fff;color:var(--purple);border:1.5px solid var(--line)}
 
-  /* MAIN NAV TABS */
-  .nav-tabs{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
-    margin-top:16px;background:rgba(255,255,255,.65);padding:6px;
-    border-radius:22px;border:1px solid #fff;
-  }
-  .tab-btn{
-    border:0;background:transparent;border-radius:16px;padding:11px 8px;
-    font-weight:800;font-size:12.5px;color:var(--plum);cursor:pointer;
-    text-align:center;transition:all .15s ease;
-  }
-  .tab-btn.active{background:var(--purple);color:#fff;box-shadow:0 6px 16px rgba(43,10,51,.18)}
-  .tab-panel{display:none}
-  .tab-panel.active{display:block}
-
-  /* HERO / IDENTITY CARD */
+  /* HERO */
   .hero{
-    margin-top:16px;background:linear-gradient(180deg,#fff8fc,#fff0f7);
-    border:1px solid #fff;border-radius:30px;padding:20px 18px;
-    box-shadow:0 18px 50px rgba(255,79,163,.16);position:relative;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,232,245,.92) 100%);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:26px;padding:22px 18px;
+    text-align:center;box-shadow:0 12px 32px rgba(43,10,51,.10);margin-bottom:14px;
+    position:relative;overflow:hidden;
   }
-  .hero:before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(420px 220px at 50% 0%,rgba(255,79,163,.2),transparent 70%),
-               radial-gradient(280px 180px at 100% 0%,rgba(46,230,168,.16),transparent 70%);
-    pointer-events:none;
-  }
-  .dots{position:relative;display:flex;justify-content:space-between;z-index:1}
-  .dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 14px currentColor}
-  .dot.mint{background:var(--mint);color:var(--mint)}
-  .dot.pink{background:var(--pink);color:var(--pink)}
-  .hero-flex{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
-  .logo-box{width:84px;height:84px;flex:0 0 84px;border-radius:22px;background:#fff;border:1px solid #ffd6e9;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px rgba(255,79,163,.22)}
-  .logo-box img{width:100%;height:100%;object-fit:contain}
-  .logo-fallback-sm{display:none;width:100%;height:100%;background:radial-gradient(circle at 30% 20%,#ff8ac2,#7b2ff7 60%,#0b2a9e);color:#fff;place-items:center;text-align:center;font-weight:900;font-size:24px;line-height:1}
-  .hero-meta h1{font-size:15px;letter-spacing:.26em}
-  .hero-meta .role{color:var(--plum);font-weight:600;font-size:13.5px;margin-top:4px}
-  .contacts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  .dot-l,.dot-r{position:absolute;top:14px;width:9px;height:9px;border-radius:50%}
+  .dot-l{left:16px;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .dot-r{right:16px;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+  .hero-logo{width:130px;max-width:44%;height:auto;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 14px rgba(255,79,163,.28))}
+  .hero h1{font-size:17px;letter-spacing:1.6px;font-weight:900;color:var(--purple)}
+  .hero .sub{font-size:13px;color:var(--plum);margin:3px 0 12px;font-weight:600}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
   .chip{
-    background:#fff;border:1px solid #fff3f9;border-radius:14px;padding:10px 12px;
-    display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
-    text-decoration:none;color:var(--text);box-shadow:0 4px 14px rgba(43,10,51,.05);
+    background:rgba(255,255,255,0.92);border:1px solid var(--line);border-radius:12px;
+    padding:9px 11px;font-size:12px;font-weight:600;color:var(--purple);
+    display:flex;align-items:center;gap:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    text-decoration:none;
   }
 
-  /* SECTIONS & CARDS */
-  .section{
-    margin-top:16px;background:linear-gradient(180deg,#fff9fc,#fff2f8);
-    border:1px solid #fff;border-radius:30px;padding:22px 18px;
-    box-shadow:0 18px 50px rgba(255,79,163,.13);
+  /* EMERGENT SIGNUPS & HUB BAR */
+  .emergent-bar{
+    background:linear-gradient(135deg,#2b0a33 0%,#4b1359 100%);
+    color:#fff;
+    border-radius:22px;
+    padding:15px 16px;
+    margin-bottom:14px;
+    box-shadow:0 12px 28px rgba(43,10,51,0.18);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
   }
-  .eyebrow{color:#b4237a;letter-spacing:.28em;font-size:11px;font-weight:900;text-transform:uppercase}
-  h2{font-size:30px;line-height:1.04;letter-spacing:-.02em;margin:8px 0 10px}
-  h2 span{color:var(--pink);display:block}
-  .sub{color:#5a3350;line-height:1.55;font-size:14.5px;max-width:56ch}
-
-  /* DAILY RHYTHM (FROM BRUSH TO CLOSE) */
-  .progress-bar{height:10px;background:#ffe0f0;border-radius:999px;overflow:hidden;margin:16px 0 8px}
-  .progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--mint));width:0%;transition:width .25s ease}
-  .progress-label{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--plum);margin-bottom:14px}
-  .step-list{display:grid;gap:10px}
-  .step-card{
-    background:#fff;border:1px solid #ffe3f0;border-radius:20px;padding:14px 16px;
-    cursor:pointer;transition:all .15s ease;
+  .emergent-info h3{font-size:14px;font-weight:900;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+  .emergent-info p{font-size:12px;color:#f3d2ea;line-height:1.4}
+  .emergent-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .em-btn{
+    padding:9px 13px;border-radius:999px;font-size:11.5px;font-weight:800;
+    text-decoration:none;display:inline-flex;align-items:center;gap:5px;
   }
-  .step-card.done{background:var(--purple);color:#fff;border-color:var(--purple)}
-  .step-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .step-left{display:flex;align-items:center;gap:12px}
-  .step-num{font-weight:900;font-size:12px;color:var(--pink);letter-spacing:.08em}
-  .step-card.done .step-num{color:var(--mint)}
-  .step-icon{width:40px;height:40px;border-radius:14px;background:#fff0f7;display:grid;place-items:center;font-size:18px}
-  .step-card.done .step-icon{background:rgba(255,255,255,.14)}
-  .step-title{font-weight:800;font-size:15.5px}
-  .step-sub{font-size:12.5px;color:#6b4660;margin-top:2px}
-  .step-card.done .step-sub{color:#e7cde0}
-  .step-bolt{font-size:16px;color:#c9a6be}
-  .step-card.done .step-bolt{color:var(--mint)}
-  .step-detail{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,79,163,.18);font-size:13.5px;line-height:1.55}
-  .step-card.done .step-detail{border-top-color:rgba(255,255,255,.15)}
-  .rule-box{
-    margin-top:14px;background:var(--purple);color:#fff;border-radius:18px;
-    padding:14px 16px;font-size:13.5px;line-height:1.55;
+  .em-btn.mint{background:var(--mint);color:#14051a}
+  .em-btn.pink{background:var(--pink);color:#fff}
+
+  /* TABS */
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:1px solid var(--line);background:rgba(255,255,255,0.92);color:var(--purple);
+    padding:10px 15px;border-radius:999px;font-size:13px;font-weight:800;
+    white-space:nowrap;cursor:pointer;transition:.18s;
   }
-  .rule-box b{color:var(--mint)}
+  .tab.active{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 6px 16px rgba(43,10,51,.22)}
+  .panel{display:none}
+  .panel.active{display:block}
 
-  /* CHECKLISTS & SOPs */
-  .sop-group{display:grid;gap:10px;margin-top:14px}
-  .check-item{
-    display:flex;align-items:flex-start;gap:11px;background:#fff;
-    border:1px solid #ffe3f0;border-radius:18px;padding:13px 14px;cursor:pointer;
+  /* CARD */
+  .card{
+    background:var(--card);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:24px;
+    padding:18px 16px;box-shadow:0 10px 28px rgba(43,10,51,.09);margin-bottom:14px;
   }
-  .check-item input{width:19px;height:19px;margin-top:2px;accent-color:var(--pink);cursor:pointer}
-  .check-item.checked{opacity:.68;background:#fff5fa}
-  .check-item.checked strong{text-decoration:line-through}
-  .check-item strong{display:block;font-size:14px}
-  .check-item span{display:block;font-size:13px;color:#5a3350;margin-top:3px;line-height:1.45}
-  .mini-reset{
-    margin-top:12px;background:#fff;border:1px solid #ffd6e9;color:var(--purple);
-    border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;
+  .kicker{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+  .title{font-size:24px;font-weight:900;line-height:1.15;color:var(--purple);margin-bottom:6px}
+  .title span{color:var(--pink)}
+  .desc{font-size:13px;color:var(--plum);line-height:1.45;margin-bottom:14px}
+
+  /* SOCIAL CHECK BANNER WITH OFFICIAL ICONS */
+  .social-box{
+    background:#fff;
+    border:1.5px solid #f4bddb;
+    border-radius:18px;
+    padding:14px;
+    margin-bottom:14px;
   }
-
-  /* TOOL PLAYBOOK */
-  .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-  .tool-card{background:#fff;border:1px solid #ffe3f0;border-radius:20px;padding:15px}
-  .tool-card h3{font-size:15.5px;display:flex;align-items:center;gap:8px}
-  .tool-card ul{margin:9px 0 0 18px;font-size:13px;line-height:1.55;color:#5a3350}
-  .tool-card li{margin-bottom:4px}
-
-  /* SERVICES */
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
-  .filter{border:1px solid #f2d5e6;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer}
-  .filter.active{background:var(--purple);color:#fff;border-color:var(--purple)}
-  .grid{display:grid;gap:10px}
-  .card{background:#fff;border:1px solid #ffe3f0;border-radius:20px;padding:15px;display:flex;gap:12px;align-items:flex-start}
-  .icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#fff0f7}
-  .card h3{font-size:16px;line-height:1.2}
-  .card p{font-size:13px;line-height:1.45;color:#5a3350;margin-top:4px}
-  .tag{display:inline-block;margin-top:8px;background:#fff0f7;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#b4237a}
-  .price{margin-left:auto;font-weight:900;white-space:nowrap;font-size:13.5px}
-  .price small{display:block;color:#8a6a82;font-weight:700;font-size:10.5px;text-align:right}
-
-  /* =========================================================
-     PRINTABLE CLIENT PROPOSAL & LETTERHEAD SUITE
-     ========================================================= */
-  .customizer{
-    background:#fff;border:1px solid #ffd6e9;border-radius:20px;padding:14px;
-    margin:14px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;
+  .social-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:10px;
   }
-  .field label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--plum);margin-bottom:4px;text-transform:uppercase}
-  .field input,.field select{
-    width:100%;border:1px solid #f0cde0;border-radius:12px;padding:9px 11px;
-    font-size:13px;font-family:inherit;color:var(--text);background:#fff9fc;
+  .social-head strong{font-size:14px;color:var(--purple)}
+  .social-links{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
   }
-  .print-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .doc-toggle{
-    border:1px solid #f2d5e6;background:#fff;border-radius:999px;padding:9px 14px;
-    font-size:12.5px;font-weight:800;cursor:pointer;
+  .soc-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px 8px;
+    border-radius:13px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:800;
+    border:1px solid var(--line);
+    background:#fff7fb;
+    color:var(--purple);
+    transition:.15s;
   }
-  .doc-toggle.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .soc-btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(43,10,51,.10)}
+  .soc-btn svg{width:18px;height:18px;flex-shrink:0}
 
-  /* PAPER SHEET STYLING */
-  .paper-sheet{
-    background:#fff;color:#1e1024;border-radius:16px;padding:26px 26px 30px;
-    box-shadow:0 16px 44px rgba(43,10,51,.14);border:1px solid #f4d8e8;
-    margin-bottom:22px;
+  /* DAILY FLOW STEPS */
+  .step-list{display:flex;flex-direction:column;gap:9px}
+  .step{
+    background:rgba(255,255,255,0.95);border:1px solid var(--line);border-radius:16px;
+    padding:12px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:.18s;
   }
-
-  /* FORMAL EXECUTIVE / EMAIL LETTERHEAD BLOCK */
-  .lh-exec-header{
-    display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center;
-    background:linear-gradient(125deg,#130728 0%,#290c4a 55%,#4f1463 100%);
-    color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;
-    border:1px solid #3c1863;
+  .step.done{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .step-num{font-size:11px;font-weight:900;opacity:.7;min-width:20px}
+  .step-ico{
+    width:36px;height:36px;border-radius:11px;background:#ffe7f3;color:var(--pink);
+    display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
   }
-  .lh-left-block{
-    border-left:3px solid var(--mint);padding-left:11px;
-    display:flex;flex-direction:column;gap:2px;
-  }
-  .lh-name{font-size:15px;font-weight:900;letter-spacing:.06em;color:#fff}
-  .lh-role{font-size:10.5px;font-weight:700;color:#f7b8e0;letter-spacing:.04em;margin-bottom:3px}
-  .lh-line{font-size:11px;font-weight:600;color:#f4e8f8;line-height:1.38}
-  .lh-line b{color:#a8ffea;font-weight:800}
-  .lh-right-banner{
-    border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
-    background:#0d051a;
-  }
-  .lh-right-banner img{width:100%;height:108px;object-fit:cover;display:block}
-  .lh-right-fallback{
-    height:108px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
-    background:radial-gradient(circle at 20% 20%,rgba(255,79,163,.35),rgba(20,9,45,.95) 75%);
-  }
-  .lh-right-fallback .brand-big{font-size:13px;font-weight:900;letter-spacing:.12em;color:#fff}
-  .lh-right-fallback .brand-sub{font-size:8.5px;letter-spacing:.16em;color:#a8ffea;font-weight:800;margin-top:3px}
-  .lh-right-fallback .brand-tag{font-size:10px;color:#f7b8e0;margin-top:4px;line-height:1.3}
-
-  .lh-meta-strip{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    font-size:11px;color:#5a3350;border-bottom:2px solid #2b0a33;
-    padding-bottom:8px;margin-bottom:16px;font-weight:700;
-  }
-  .prop-title{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:-.01em;color:#1e0a26;text-transform:uppercase}
-  .prop-prep{font-size:11px;font-weight:900;letter-spacing:.14em;color:#8a236b;margin:6px 0 12px;text-transform:uppercase}
-  .prop-intro{font-size:13px;line-height:1.58;color:#38223d;margin-bottom:15px}
-  .prop-h4{font-size:12px;font-weight:900;letter-spacing:.1em;color:#2b0a33;margin:15px 0 8px;text-transform:uppercase}
-
-  .prop-grid-2{
-    display:grid;grid-template-columns:1fr 1fr;border:1px solid #e6cde0;border-radius:10px;overflow:hidden;
-  }
-  .prop-cell{padding:11px 13px;border-right:1px solid #e6cde0;border-bottom:1px solid #e6cde0;font-size:12.2px;line-height:1.48;color:#331d38}
-  .prop-cell:nth-child(2n){border-right:0}
-  .prop-cell:nth-last-child(-n+2){border-bottom:0}
-  .prop-cell b{color:#1e0a26}
-
-  .pkg-table{width:100%;border-collapse:collapse;border:1px solid #e6cde0;border-radius:10px;overflow:hidden;font-size:12.2px}
-  .pkg-table td{padding:12px 13px;border-bottom:1px solid #e6cde0;vertical-align:top;line-height:1.5;color:#331d38}
-  .pkg-table tr:last-child td{border-bottom:0}
-  .pkg-name{width:34%;font-weight:900;color:#1e0a26;background:#fdf7fb}
-  .pkg-badge{display:inline-block;margin-top:4px;font-size:10px;font-weight:900;letter-spacing:.08em;color:#b4237a;background:#ffe6f3;padding:2px 7px;border-radius:999px}
-  .pkg-price{width:14%;text-align:right;font-weight:900;font-size:15px;color:#2b0a33;white-space:nowrap}
-
-  .bonus-box{
-    margin-top:14px;background:#fdf4fa;border:1.5px solid #d98bbd;border-radius:10px;
-    padding:12px 14px;font-size:12.5px;line-height:1.5;color:#2b0a33;
-  }
-  .bonus-box b{color:#9e1969;text-transform:uppercase;letter-spacing:.06em}
-
-  .addendum-list{margin:6px 0 0 18px;font-size:12.3px;line-height:1.58;color:#331d38}
-  .addendum-list li{margin-bottom:3px}
-  .callout-bar{
-    margin-top:16px;border:1.5px solid #c97bb0;background:#fff7fc;border-radius:10px;
-    padding:12px 14px;text-align:center;
-  }
-  .callout-bar strong{display:block;font-size:12px;letter-spacing:.12em;color:#2b0a33;margin-bottom:4px}
-  .callout-bar span{font-size:11.5px;color:#5a3350;font-weight:600}
-
-  .sheet-footer{
-    margin-top:16px;padding-top:10px;border-top:1.5px solid #2ee6a8;
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:800;color:#4a2b52;
-  }
-
-  /* PACKAGE INSERT / THANK YOU SLIP */
-  .insert-card{
-    border:2px dashed #c97bb0;border-radius:16px;padding:20px;background:#fffafd;
-  }
-  .insert-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;font-size:12.5px;line-height:1.55}
-
-  footer{max-width:760px;margin:20px auto 0;text-align:center;font-size:12px;color:#7a5570;line-height:1.6}
-  footer a{color:var(--purple);font-weight:800}
-
-  @media(max-width:600px){
-    .lh-exec-header{grid-template-columns:1fr}
-    .nav-tabs{grid-template-columns:repeat(2,1fr)}
-    .contacts,.prop-grid-2,.insert-grid{grid-template-columns:1fr}
-    .prop-cell{border-right:0}
-    .paper-sheet{padding:18px 16px}
-  }
-
-  /* =========================================================
-     CLEAN PRINT STYLES (ONLY PRINTS THE PROPOSAL / PAPERWORK)
-     ========================================================= */
-  @media print{
-    body{background:#fff !important;padding:0 !important;margin:0 !important}
-    .no-print,.topbar,.nav-tabs,.hero,.customizer,.print-toolbar,footer,#tab-rhythm,#tab-ops,#tab-tools{
-      display:none !important;
-    }
-    .wrap{max-width:100% !important;margin:0 !important}
-    #tab-proposals{display:block !important}
-    .section{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important}
-    .paper-sheet{
-      box-shadow:none !important;border:0 !important;border-radius:0 !important;
-      padding:0.35in 0.4in !important;margin:0 !important;page-break-after:always;
-    }
-    .paper-sheet:last-child{page-break-after:auto}
-    .lh-exec-header,.pkg-name,.bonus-box,.callout-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <!-- STICKY TOP BAR -->
-  <header class="topbar no-print">
-    <div class="brand">
-      <div class="mini-logo"><span>CA</span></div>
-      <b>CONSUMMATE ADVANCES</b>
-    </div>
-    <div class="top-actions">
-      <button class="pill-btn pink" onclick="switchTab('proposals')">🖨️ Print Docs</button>
-      <button class="pill-btn" onclick="switchTab('rhythm')">⚡ My Day</button>
-    </div>
-  </header>
-
-  <!-- PERSONAL IDENTITY HEADER -->
-  <section class="hero no-print">
-    <div class="dots"><span class="dot mint"></span><span class="dot pink"></span></div>
-    <div class="hero-flex">
-      <div class="logo-box">
-        <img src="calogo.png" alt="Consummate Advances Crest" onerror="this.style.display='none';document.getElementById('smFallback').style.display='grid'">
-        <div class="logo-fallback-sm" id="smFallback"><div>CA<small>ADVANCES</small></div></div>
-      </div>
-      <div class="hero-meta">
-        <div class="eyebrow">PERSONAL BUSINESS COMMAND CENTER</div>
-        <h1>ELLIE ANDERSON</h1>
-        <div class="role">Founder &amp; Creative Strategist • Calm, Repeatable Daily Execution</div>
-      </div>
-    </div>
-    <div class="contacts">
-      <a class="chip" href="mailto:Sendandprintgr@gmail.com">✉️ Sendandprintgr@gmail.com</a>
-      <a class="chip" href="tel:+16164481583">📞 616-448-1583</a>
-      <a class="chip" href="https://instagram.com/sendandprintgr" target="_blank" rel="noopener">@ @sendandprintgr</a>
-      <a class="chip" href="https://maps.google.com/?q=Grand+Rapids,+MI" target="_blank" rel="noopener">📍 Grand Rapids, MI</a>
-    </div>
-  </section>
-
-  <!-- COMMAND CENTER NAVIGATION -->
-  <nav class="nav-tabs no-print" aria-label="Command Center Sections">
-    <button class="tab-btn active" data-tab="proposals" onclick="switchTab('proposals')">📄 Print Proposals</button>
-    <button class="tab-btn" data-tab="rhythm" onclick="switchTab('rhythm')">⚡ Daily Rhythm</button>
-    <button class="tab-btn" data-tab="ops" onclick="switchTab('ops')">✅ Zero-Mistake Orders</button>
-    <button class="tab-btn" data-tab="tools" onclick="switchTab('tools')">🛠️ Tool Playbook</button>
-  </nav>
-
-  <!-- =========================================================
-       TAB 1: PRINT-READY CLIENT PROPOSALS & PACKAGE PAPERWORK
-       ========================================================= -->
-  <div id="tab-proposals" class="tab-panel active">
-    <section class="section">
-      <div class="eyebrow no-print">READY-TO-PRINT CLIENT &amp; PACKAGE PAPERWORK</div>
-      <h2 class="no-print">Walk-In Proposals.<span>Ready to print.</span></h2>
-      <p class="sub no-print">Customize the client name or location below, pick which sheet(s) you need, and tap <b>Print Paperwork</b> for clean letterhead sheets.</p>
-
-      <!-- LIVE CUSTOMIZER -->
-      <div class="customizer no-print">
-        <div class="field">
-          <label for="clientNameInput">Prepared For (Client Name)</label>
-          <input id="clientNameInput" type="text" value="Rodriguez Supermarket" oninput="updateClientFields()">
-        </div>
-        <div class="field">
-          <label for="clientShortInput">Short Name (Headings)</label>
-          <input id="clientShortInput" type="text" value="Rodriguez" oninput="updateClientFields()">
-        </div>
-        <div class="field">
-          <label for="clientLocInput">Store / Street Location</label>
-          <input id="clientLocInput" type="text" value="28th Street &amp; Division" oninput="updateClientFields()">
-        </div>
-        <div class="field">
-          <label for="proposalDateInput">Date</label>
-          <input id="proposalDateInput" type="text" value="December 2026" oninput="updateClientFields()">
-        </div>
-      </div>
-
-      <!-- PRINT CONTROLS -->
-      <div class="print-toolbar no-print">
-        <button class="doc-toggle active" data-doc="all" onclick="filterDocs('all', this)">All Print Sheets (3)</button>
-        <button class="doc-toggle" data-doc="sheet-proposal" onclick="filterDocs('sheet-proposal', this)">1. Client Proposal</button>
-        <button class="doc-toggle" data-doc="sheet-addendum" onclick="filterDocs('sheet-addendum', this)">2. Digital Growth Addendum</button>
-        <button class="doc-toggle" data-doc="sheet-insert" onclick="filterDocs('sheet-insert', this)">3. Package Insert Slip</button>
-        <button class="pill-btn pink" onclick="window.print()">🖨️ Print Paperwork</button>
-      </div>
-
-      <!-- SHEET 1: MAIN CLIENT PROPOSAL -->
-      <article class="paper-sheet" id="sheet-proposal">
-        <header class="lh-exec-header">
-          <div class="lh-left-block">
-            <div class="lh-name">ELLIE ANDERSON</div>
-            <div class="lh-role">Founder &amp; Creative Strategist • Consummate Advances</div>
-            <div class="lh-line"><b>Email:</b> Sendandprintgr@gmail.com</div>
-            <div class="lh-line"><b>Phone:</b> 616-448-1583</div>
-            <div class="lh-line"><b>Social:</b> @sendandprintgr • Grand Rapids, MI</div>
-          </div>
-          <div class="lh-right-banner">
-            <img src="932879152_1190389473524742_7308685880768074642_n.jpeg" alt="Consummate Advances Client Proposal Banner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="lh-right-fallback" style="display:none">
-              <div class="brand-big">CONSUMMATE ADVANCES</div>
-              <div class="brand-sub">CLIENT PROPOSAL • DIGITAL GROWTH</div>
-              <div class="brand-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
-            </div>
-          </div>
-        </header>
-
-        <div class="lh-meta-strip">
-          <span>Consummate Advances • Grand Rapids, MI</span>
-          <span>Prepared: <span class="js-date">December 2026</span></span>
-        </div>
-
-        <div class="prop-title">Turn Everyday Grocery Shoppers Into Repeat Regulars—With One Scan</div>
-        <div class="prop-prep">Prepared for <span class="js-client-full">Rodriguez Supermarket</span> | By Consummate Advances</div>
-        <p class="prop-intro">
-          Shoppers at your <span class="js-client-loc">28th Street &amp; Division</span> store are already waiting at the registers, browsing your meat and produce counters, and grabbing fresh bakery items. Custom, high-contrast QR codes paired with durable, laminated print materials make it effortless for customers to engage with your store in seconds—without downloading any apps.
-        </p>
-
-        <div class="prop-h4">How Custom QR Codes &amp; Laminated Print Boost Your Store</div>
-        <div class="prop-grid-2">
-          <div class="prop-cell"><b>5-Star Google Reviews at Checkout:</b> Laminated countertop QR stickers let happy customers leave a Google review in 10 seconds while waiting for their receipt.</div>
-          <div class="prop-cell"><b>Instant Weekly Specials &amp; Digital Flyers:</b> Register signs and window decals let shoppers scan to view your weekly specials right on their phone.</div>
-          <div class="prop-cell"><b>Deli, Bakery, or Catering Menus:</b> Easy-to-scan counter displays for hot food, custom cakes, and party trays.</div>
-          <div class="prop-cell"><b>Social Media &amp; Repeat Promotions:</b> Grow your local followers and repeat traffic straight from bag stuffers and checkout displays.</div>
-        </div>
-
-        <div class="prop-h4">Tailored Store Packages for <span class="js-client-full">Rodriguez Supermarket</span></div>
-        <table class="pkg-table">
-          <tr>
-            <td class="pkg-name">1. COUNTERTOP STARTER PACK</td>
-            <td>
-              2 Custom Branded QR Code Designs (Google Reviews + Weekly Specials)<br>
-              15 Heavy-Duty Laminated / Waterproof Counter Stickers<br>
-              Direct Setup &amp; High-Res Digital Files for Your Team<br>
-              <b>Turnaround:</b> 2–3 Business Days
-            </td>
-            <td class="pkg-price">$95</td>
-          </tr>
-          <tr>
-            <td class="pkg-name">
-              2. STOREWIDE QR &amp; PRINT BUNDLE
-              <div><span class="pkg-badge">MOST POPULAR</span></div>
-            </td>
-            <td>
-              Up to 4 Custom Branded QR Codes (Reviews, Weekly Ad, Menu/Catering, Socials)<br>
-              50 Durable Laminated / Waterproof Stickers (Registers, Doors &amp; Counters)<br>
-              200 Full-Color Promotional Flyers / Bag Stuffers<br>
-              <b>Turnaround:</b> 3–5 Business Days
-            </td>
-            <td class="pkg-price">$185</td>
-          </tr>
-          <tr>
-            <td class="pkg-name">3. FULL STORE BRANDING &amp; DISPLAY KIT</td>
-            <td>
-              Everything in the Storewide Bundle above<br>
-              Laminated Countertop Display Signs &amp; Window Decals<br>
-              Custom Illustrated Promo Graphics &amp; Branded Business Cards<br>
-              <b>Turnaround:</b> 4–5 Business Days
-            </td>
-            <td class="pkg-price">$325</td>
-          </tr>
-        </table>
-
-        <div class="bonus-box">
-          <b>First Local Partner Bonus:</b> Because we love supporting local <span class="js-client-loc">28th Street &amp; Division</span> businesses, order any package today and receive <b>25 Extra Laminated Counter Stickers + 1 Custom Laminated Register Sign FREE ($45 value)!</b>
-        </div>
-        <p class="prop-intro" style="margin-top:10px;margin-bottom:0;font-size:12px">
-          Every design is custom-crafted in Grand Rapids with obsessive attention to detail, high-contrast scan reliability, and durable USA-printed materials.
-        </p>
-
-        <div class="sheet-footer">
-          <span>ELLIE ANDERSON • CONSUMMATE ADVANCES</span>
-          <span>Sendandprintgr@gmail.com • 616-448-1583</span>
-        </div>
-      </article>
-
-      <!-- SHEET 2: DIGITAL GROWTH ADDENDUM -->
-      <article class="paper-sheet" id="sheet-addendum">
-        <header class="lh-exec-header">
-          <div class="lh-left-block">
-            <div class="lh-name">ELLIE ANDERSON</div>
-            <div class="lh-role">Founder &amp; Creative Strategist • Consummate Advances</div>
-            <div class="lh-line"><b>Email:</b> Sendandprintgr@gmail.com</div>
-            <div class="lh-line"><b>Phone:</b> 616-448-1583</div>
-            <div class="lh-line"><b>Social:</b> @sendandprintgr • Grand Rapids, MI</div>
-          </div>
-          <div class="lh-right-banner">
-            <img src="932879152_1190389473524742_7308685880768074642_n.jpeg" alt="Consummate Advances Digital Growth Addendum Banner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="lh-right-fallback" style="display:none">
-              <div class="brand-big">CONSUMMATE ADVANCES</div>
-              <div class="brand-sub">DIGITAL GROWTH ADDENDUM</div>
-              <div class="brand-tag">Tailored Solutions for Growth, Innovation &amp; Client Success</div>
-            </div>
-          </div>
-        </header>
-
-        <div class="lh-meta-strip">
-          <span>Digital Growth Addendum • Prepared for <span class="js-client-full">Rodriguez Supermarket</span></span>
-          <span><span class="js-date">December 2026</span></span>
-        </div>
-
-        <div class="prop-title">More Ways for <span class="js-client-short">Rodriguez</span> to Reach Customers</div>
-        <p class="prop-intro" style="margin-top:6px">
-          A practical, step-by-step digital presence plan for the <span class="js-client-loc">28th Street &amp; Division</span> store — with room to expand to additional locations.
-        </p>
-
-        <div class="prop-grid-2">
-          <div class="prop-cell"><b>SOCIAL MEDIA CONTENT &amp; MANAGEMENT</b><br>Branded Facebook and Instagram posts, weekly specials, seasonal campaigns, short-form video ideas, and a consistent posting calendar.</div>
-          <div class="prop-cell"><b>ONLINE ORDERING &amp; PICKUP</b><br>Explore a simple grocery pickup workflow, online product listings, order instructions, and QR codes that guide customers to the right place.</div>
-          <div class="prop-cell"><b>DELIVERY PLATFORM READINESS</b><br>Assess options such as Uber Eats and other eligible delivery partners; prepare store information, product descriptions, and images for merchant review.</div>
-          <div class="prop-cell"><b>IN-STORE DIGITAL CONNECTIONS</b><br>QR displays for specials, menus, store information, social pages, and customer reviews, paired with printed signs, stickers, and flyers.</div>
-        </div>
-
-        <div class="prop-h4">A Low-Risk Way to Start</div>
-        <p class="prop-intro" style="margin-bottom:10px">
-          Start with a paid pilot at the <span class="js-client-loc">28th Street &amp; Division</span> location. Agree on the first social channels, posting frequency, content approval process, and one initial campaign. Review the workflow and results together before discussing a monthly plan or expansion to other locations.
-        </p>
-
-        <div class="prop-h4">What We Would Need From Your Team</div>
-        <ul class="addendum-list">
-          <li>A main point of contact</li>
-          <li>Access or page-role invitation <i>(never passwords by text)</i></li>
-          <li>Approved store logo and brand preferences</li>
-          <li>Current specials, product details, prices and hours</li>
-          <li>Approval of every post before publishing</li>
-          <li>A manager to confirm online ordering and delivery requirements</li>
-        </ul>
-
-        <div class="prop-h4">Important</div>
-        <p class="prop-intro" style="font-size:12px;margin-bottom:0">
-          Platform availability, merchant approval, delivery coverage, product catalog requirements, fees, and operating procedures are determined by each platform and by <span class="js-client-full">Rodriguez Supermarket</span>. Consummate Advances can research, prepare, coordinate and assist with setup; no platform approval or sales result is guaranteed.
-        </p>
-
-        <div class="callout-bar">
-          <strong>LET'S START WITH ONE LOCATION — THEN GROW FROM THERE.</strong>
-          <span>Ellie Anderson • Consummate Advances | Growth Is a Strategy. Let's Build Yours. • 616-448-1583 • Sendandprintgr@gmail.com</span>
-        </div>
-
-        <div class="sheet-footer">
-          <span>ELLIE ANDERSON • CONSUMMATE ADVANCES</span>
-          <span>Sendandprintgr@gmail.com • 616-448-1583</span>
-        </div>
-      </article>
-
-      <!-- SHEET 3: PACKAGE INSERT / ORDER CARE & REORDER SLIP -->
-      <article class="paper-sheet" id="sheet-insert">
-        <div class="insert-card">
-          <div class="lh-meta-strip" style="margin-bottom:12px">
-            <span><b>Ellie Anderson</b> • Consummate Advances</span>
-            <span>Sendandprintgr@gmail.com • 616-448-1583 • @sendandprintgr</span>
-          </div>
-          <div class="prop-title" style="font-size:18px">Thank You for Your Order, <span class="js-client-full">Rodriguez Supermarket</span>!</div>
-          <p class="prop-intro" style="margin-top:6px;margin-bottom:10px">
-            Every QR code, sticker, decal, and print piece in this package was custom-crafted in Grand Rapids, MI and scan-tested prior to delivery.
-          </p>
-          <div class="insert-grid">
-            <div>
-              <b>Quick Placement &amp; Care Tips:</b>
-              <ul class="addendum-list">
-                <li>Wipe surface clean &amp; dry before applying laminated decals/stickers.</li>
-                <li>Place checkout review QR codes at eye/hand level near the card reader.</li>
-                <li>Test with your phone camera in store lighting after placing.</li>
-              </ul>
-            </div>
-            <div>
-              <b>Need Reprints, New Specials, or Add-Ons?</b>
-              <ul class="addendum-list">
-                <li><b>Contact:</b> Ellie Anderson</li>
-                <li><b>Email:</b> Sendandprintgr@gmail.com</li>
-                <li><b>Text / Call:</b> 616-448-1583</li>
-                <li><b>Instagram:</b> @sendandprintgr</li>
-                <li><b>Included in Pack:</b> [ ] Stickers &nbsp; [ ] Signs &nbsp; [ ] Flyers &nbsp; [ ] Digital Files</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-  </div>
-
-  <!-- =========================================================
-       TAB 2: DAILY RHYTHM ("FROM BRUSH TO CLOSE")
-       ========================================================= -->
-  <div id="tab-rhythm" class="tab-panel no-print">
-    <section class="section">
-      <div class="eyebrow">MONDAY–FRIDAY • FLEXIBLE BUSINESS HOURS</div>
-      <h2>Focused work flow.<span>One move at a time.</span></h2>
-      <p class="sub">Business availability: 9:00 AM–8:00 PM, Monday–Friday. Saturday and Sunday are closed. This is a focused 3–4 hour work plan inside that window—not a requirement to work all day. Start the blocks when you are ready and take breaks as needed.</p>
-
-      <div class="progress-bar"><div class="progress-fill" id="rhythmBar"></div></div>
-      <div class="progress-label">
-        <span id="rhythmCount">0 of 7 steps complete</span>
-        <button class="mini-reset" style="margin:0;padding:4px 10px" onclick="resetRhythm()">Reset Today</button>
-      </div>
-
-      <div class="step-list" id="rhythmList"></div>
-
-      <div class="rule-box">
-        🥤 <b>Business rules:</b> Sales before styling. Make 3 thoughtful new contacts, complete follow-ups, record every dollar, and finish one customer deliverable. Website or tech adjustments get 15 minutes maximum; put extra ideas in the Parking Lot. When a timer ends, move on. Close by recording progress and choosing tomorrow’s first move.
-      </div>
-    </section>
-  </div>
-
-  <!-- =========================================================
-       TAB 3: ZERO-MISTAKE ORDER & CLIENT SOP CHECKLIST
-       ========================================================= -->
-  <div id="tab-ops" class="tab-panel no-print">
-    <section class="section">
-      <div class="eyebrow">ERROR-PROOF BUSINESS OPERATIONS</div>
-      <h2>Order &amp; Print SOP.<span>Zero skipped steps.</span></h2>
-      <p class="sub">Run every client order in this exact order so links never break, prints are crisp, and packages go out complete.</p>
-
-      <div class="sop-group" id="sopList"></div>
-      <button class="mini-reset" onclick="resetSop()">Start Fresh Order Checklist</button>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">CLIENT SERVICES MENU</div>
-      <h2>All my stuff.<span>One scan away.</span></h2>
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="all">All services</button>
-        <button class="filter" data-filter="qr">QR</button>
-        <button class="filter" data-filter="design">Design &amp; Print</button>
-        <button class="filter" data-filter="growth">Growth</button>
-      </div>
-      <div class="grid" id="serviceGrid"></div>
-    </section>
-  </div>
-
-  <!-- =========================================================
-       TAB 4: TOOL & SHORTCUT PLAYBOOK
-       ========================================================= -->
-  <div id="tab-tools" class="tab-panel no-print">
-    <section class="section">
-      <div class="eyebrow">MY STACK &amp; QUICK-HELP REFERENCE</div>
-      <h2>Tool Playbook.<span>Everything in one spot.</span></h2>
-      <p class="sub">When you forget where a file goes or which app does what best, check your exact workflow below.</p>
-
-      <div class="tool-grid">
-        <div class="tool-card">
-          <h3>📱 iPad &amp; 💻 MacBook</h3>
-          <ul>
-            <li><b>iCloud Folder Rule:</b> Keep one master folder <code>Consummate Advances / Clients / [Client Name]</code> with 3 subfolders: <code>01-Assets</code>, <code>02-Proofs</code>, <code>03-Print-Ready</code>.</li>
-            <li><b>AirDrop Handoff:</b> Draw/export transparent PNGs on iPad → AirDrop straight into the client's MacBook folder.</li>
-            <li><b>Shortcuts:</b> Use Safari Share → <i>Print</i> or <i>Save to Files</i> for instant client proposal PDFs.</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>🎨 Procreate (iPad)</h3>
-          <ul>
-            <li><b>Canvas Size:</b> Set 300 DPI (e.g., 3000×3000 px) before starting any logo, crest, or sticker art so prints stay razor-sharp.</li>
-            <li><b>Transparent Export:</b> Uncheck the <i>Background Color</i> layer → Share → <b>PNG</b> before bringing into Canva.</li>
-            <li><b>Keep a Master Copy:</b> Duplicate the artwork before flattening layers.</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>🔳 QRCode Monkey</h3>
-          <ul>
-            <li><b>High Contrast Always:</b> Keep dark foreground on a clean light/white quiet zone so store cameras scan in 1 second.</li>
-            <li><b>Logo Centering:</b> Upload your transparent CA or client logo, set high error correction (H), and download <b>SVG or 2000px PNG</b>.</li>
-            <li><b>Mandatory Test:</b> Scan the exported QR with your phone camera <i>before</i> sending to print.</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>🖌️ Canva</h3>
-          <ul>
-            <li><b>Print Layouts:</b> Assemble flyers, bag stuffers, counter signs, and sticker sheets using your Procreate PNGs + QR Monkey codes.</li>
-            <li><b>Print Export:</b> Download as <b>PDF Print (CMYK / Crop Marks &amp; Bleed)</b> for commercial printing, or high-res PNG for digital proofs.</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>🤖 ChatGPT &amp; Meta AI</h3>
-          <ul>
-            <li><b>ChatGPT:</b> Draft tailored client proposals, store pitches, social captions, and package pricing tables.</li>
-            <li><b>Meta AI:</b> Rapidly prototype visual ideas, then copy raw code into GitHub (never link directly to <code>metaaiusercontent.com</code>).</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>📣 Meta Business (FB &amp; IG)</h3>
-          <ul>
-            <li><b>Client Onboarding Rule:</b> Always request <b>Page Role / Partner Access</b>—never ask clients to text passwords.</li>
-            <li><b>Post Approval:</b> Get written approval on weekly specials before scheduling posts to @sendandprintgr or client pages.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer class="no-print">
-    © 2026 Consummate Advances • Ellie Anderson Personal Command Center<br>
-    <a href="https://instagram.com/sendandprintgr" target="_blank" rel="noopener">@sendandprintgr</a> •
-    <a href="mailto:Sendandprintgr@gmail.com">Sendandprintgr@gmail.com</a> • 616-448-1583 • Grand Rapids, MI
-  </footer>
-
-</div>
-
-<script>
-  /* TAB SWITCHING */
-  function switchTab(tabId){
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  /* PROPOSAL CUSTOMIZER & SHEET FILTER */
-  function updateClientFields(){
-    const full = document.getElementById('clientNameInput').value.trim() || 'Client Business';
-    const shortName = document.getElementById('clientShortInput').value.trim() || full;
-    const loc = document.getElementById('clientLocInput').value.trim() || 'Local Storefront';
-    const dt = document.getElementById('proposalDateInput').value.trim() || 'December 2026';
-
-    document.querySelectorAll('.js-client-full').forEach(el => el.textContent = full);
-    document.querySelectorAll('.js-client-short').forEach(el => el.textContent = shortName);
-    document.querySelectorAll('.js-client-loc').forEach(el => el.textContent = loc);
-    document.querySelectorAll('.js-date').forEach(el => el.textContent = dt);
-  }
-
-  function filterDocs(target, btn){
-    document.querySelectorAll('.doc-toggle').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    ['sheet-proposal','sheet-addendum','sheet-insert'].forEach(id => {
-      const el = document.getElementById(id);
-      el.style.display = (target === 'all' || target === id) ? 'block' : 'none';
-    });
-  }
-
-  /* DAILY RHYTHM DATA — 3–4 FOCUSED HOURS INSIDE BUSINESS AVAILABILITY */
-  const rhythmSteps = [
-    {num:'01', icon:'☀️', title:'Open the desk + choose today’s win', sub:'9:00–9:15 AM • 15 min', detail:'Get water, open the Command Center, check today’s appointments and deadlines, and choose ONE main win. Do not start scrolling.'},
-    {num:'02', icon:'💵', title:'Money + paperwork first', sub:'9:15–9:45 AM • 30 min', detail:'Open the business envelope or records. Log payments, receipts, expenses, deposits, and anything owed. Match each payment to its order. If there is no transaction, record that there was no activity.'},
-    {num:'03', icon:'🔎', title:'Find qualified leads', sub:'9:45–10:30 AM • 45 min', detail:'Research local businesses that could use QR codes, print materials, or a simple digital presence. Add each good lead to the Lead Tracker with business name, contact path, need, date found, and next step. No endless browsing.'},
-    {num:'04', icon:'📨', title:'Make 3 new business contacts', sub:'10:30–10:50 AM • 20 min', detail:'Send three personalized, respectful introductions or replies to interested prospects. Log who you contacted, where, what you offered, and the follow-up date. Do not spam or send identical blasts.'},
-    {num:'05', icon:'🔁', title:'Follow up with warm leads', sub:'10:50–11:10 AM • 20 min', detail:'Reply to interested people, follow up when promised, answer questions, and move each lead to its next status. If nobody is due, use this block to prepare one useful customer response.'},
-    {num:'06', icon:'🛠️', title:'Complete one customer deliverable', sub:'11:10 AM–12:10 PM • 60 min', detail:'Work on the highest-priority paid order or approved client task. Check links and QR scans, prepare the proof, get written approval before printing, then save files in the correct client folder. One deliverable at a time.'},
-    {num:'07', icon:'📣', title:'Marketing + 15-minute tech limit', sub:'12:10–12:25 PM • 15 min', detail:'Share one real example, helpful tip, or finished-work update and respond to genuine inquiries. Website edits, dashboard styling, and tech fixes stop at 15 minutes. Put new ideas in a Parking Lot instead of opening another project.'},
-    {num:'08', icon:'🌙', title:'Close the desk + set tomorrow up', sub:'12:25–12:40 PM • 15 min', detail:'File customer work, update lead and order statuses, confirm money records are saved, note what got done, move unfinished tasks forward, and write tomorrow’s first action. Then stop. Extra availability is for booked customer needs—not filler work.'}
-  ];
-  let doneRhythm = JSON.parse(localStorage.getItem('ca_rhythm_v1') || '[]');
-  function renderRhythm(){
-    const list = document.getElementById('rhythmList');
-    list.innerHTML = rhythmSteps.map((s, idx) => {
-      const isDone = doneRhythm.includes(idx);
-      return `
-        <div class="step-card ${isDone ? 'done' : ''}" onclick="toggleRhythm(${idx})">
-          <div class="step-head">
-            <div class="step-left">
-              <span class="step-num">${s.num}</span>
-              <div class="step-icon">${s.icon}</div>
-              <div>
-                <div class="step-title">${s.title}</div>
-                <div class="step-sub">${s.sub}</div>
-              </div>
-            </div>
-            <div class="step-bolt">${isDone ? '⚡✓' : '⚡'}</div>
-          </div>
-          <div class="step-detail">${s.detail}</div>
-        </div>
-      `;
-    }).join('');
-    const pct = Math.round((doneRhythm.length / rhythmSteps.length) * 100);
-    document.getElementById('rhythmBar').style.width = pct + '%';
-    document.getElementById('rhythmCount').textContent = `${doneRhythm.length} of ${rhythmSteps.length} steps complete`;
-  }
-  function toggleRhythm(idx){
-    if(doneRhythm.includes(idx)) doneRhythm = doneRhythm.filter(i => i !== idx);
-    else doneRhythm.push(idx);
-    localStorage.setItem('ca_rhythm_v1', JSON.stringify(doneRhythm));
-    renderRhythm();
-  }
-  function resetRhythm(){
-    doneRhythm = [];
-    localStorage.setItem('ca_rhythm_v1', '[]');
-    renderRhythm();
-  }
-  renderRhythm();
-
-  /* ZERO-MISTAKE ORDER SOP CHECKLIST */
-  const sopSteps = [
-    {title:'1. Intake & Exact Link Check', desc:'Collect client logo, business name, hours, and verify every destination URL (Google review link, menu, IG/FB) opens cleanly.'},
-    {title:'2. Create Client Folder', desc:'Save everything inside Clients / [Client Name] with 01-Assets, 02-Proofs, and 03-Print-Ready.'},
-    {title:'3. Build High-Contrast QR Code', desc:'Generate in QRCode Monkey (high error correction, clean quiet zone) and scan-test on your phone camera.'},
-    {title:'4. Design & Send Client Proof', desc:'Build at 300 DPI / Print PDF in Procreate & Canva. Get client written approval before printing a single sheet.'},
-    {title:'5. Print, Laminate & Second Scan Test', desc:'Print on USA stock, laminate cleanly, trim edges, and test scan the physical printed piece.'},
-    {title:'6. Pack with Letterhead & Insert Slip', desc:'Include the Order Package Insert Slip + relevant proposal/addendum sheet inside the bag or delivery packet.'}
-  ];
-  let doneSop = JSON.parse(localStorage.getItem('ca_sop_v1') || '[]');
-  function renderSop(){
-    document.getElementById('sopList').innerHTML = sopSteps.map((s, idx) => {
-      const checked = doneSop.includes(idx);
-      return `
-        <label class="check-item ${checked ? 'checked' : ''}">
-          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSop(${idx})">
-          <div>
-            <strong>${s.title}</strong>
-            <span>${s.desc}</span>
-          </div>
-        </label>
-      `;
-    }).join('');
-  }
-  function toggleSop(idx){
-    if(doneSop.includes(idx)) doneSop = doneSop.filter(i => i !== idx);
-    else doneSop.push(idx);
-    localStorage.setItem('ca_sop_v1', JSON.stringify(doneSop));
-    renderSop();
-  }
-  function resetSop(){
-    doneSop = [];
-    localStorage.setItem('ca_sop_v1', '[]');
-    renderSop();
-  }
-  renderSop();
-
-  /* SERVICES LIST */
-  const services = [
-    {cat:'qr', icon:'🔳', title:'Custom QR Codes', desc:'Scannable QR art that actually matches your brand. WiFi, menu, booking, reviews, socials.', tag:'BEST SELLER', price:'From $25'},
-    {cat:'qr', icon:'📱', title:'Scan-to-Review Stickers', desc:'One scan = a Google / Facebook review. Perfect for counters, mirrors + doors.', tag:'FOR STOREFRONTS', price:'From $35'},
-    {cat:'design', icon:'✨', title:'Custom Neon Signs', desc:'Selfie-spot neon + whole storefront setup. Designed, sized + ready to hang.', tag:'SELFIE SPOT', price:'Custom quote'},
-    {cat:'design', icon:'🪟', title:'Window Decals + Signage', desc:'Clean vinyl decals, hours, logos + QR. Big, clear, scannable from outside.', tag:'PRINT + INSTALL', price:'From $45'},
-    {cat:'design', icon:'💐', title:'Flower Wall + Mirror Setup', desc:'Flower wall, mirror + neon + review sticker. The full photo moment.', tag:'RENTAL / SETUP', price:'Custom quote'},
-    {cat:'growth', icon:'💳', title:'Business Cards + Flyers', desc:'Branded cards + flyers with QR that sends people straight to booking.', tag:'PRINT READY', price:'From $40'},
-    {cat:'growth', icon:'📣', title:'Social + Google Setup', desc:'Get found: profile setup, QR links, review flow + simple booking page.', tag:'GET FOUND', price:'From $75'},
-    {cat:'growth', icon:'🏷️', title:'Stickers + Labels', desc:'Scooter stickers, product labels + packaging stickers that people keep.', tag:'SMALL BATCH', price:'From $30'}
-  ];
-  const grid = document.getElementById('serviceGrid');
-  function renderServices(filter='all'){
-    const list = services.filter(s => filter==='all' || s.cat===filter);
-    grid.innerHTML = list.map(s => `
-      <article class="card">
-        <div class="icon">${s.icon}</div>
-        <div style="flex:1;min-width:0">
-          <h3>${s.title}</h3>
-          <p>${s.desc}</p>
-          <span class="tag">${s.tag}</span>
-        </div>
-        <div class="price">${s.price}<small>per project</small></div>
-      </article>
-    `).join('');
-  }
-  renderServices();
-  document.getElementById('filters').addEventListener('click', e => {
-    const btn = e.target.closest('.filter');
-    if(!btn) return;
-    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderServices(btn.dataset.filter);
-  });
-</script>
-</body>
-</html>
+  .step.done .step-ico{background:rgba(255,255,255,.14);color:var(--mint)}
+  .step-body{flex:1}
+  .step-body strong{display:block;font-size:14px}
+  .step-body small{font-size:12px;opacity:.78;display:block;margin-top:2px;line-height:1.35}
+  .bolt{font-size:16px;color:#d6a6c2}
+  .step.done .bolt{color:var(--mint)}
+  .progress-bar{height:8px;background:#ffd8eb;border-radius:99px;overflow:hidden;margin:10px 0 4px}

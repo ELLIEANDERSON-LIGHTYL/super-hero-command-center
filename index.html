@@ -589,9 +589,9 @@
        ========================================================= -->
   <div id="tab-rhythm" class="tab-panel no-print">
     <section class="section">
-      <div class="eyebrow">MY WHOLE DAY • REPEATABLE RHYTHM</div>
-      <h2>From brush to close.<span>One thing at a time.</span></h2>
-      <p class="sub">Tap a step to check it off as you move through your day. Your progress saves automatically on this device.</p>
+      <div class="eyebrow">MONDAY–FRIDAY • FLEXIBLE BUSINESS HOURS</div>
+      <h2>Focused work flow.<span>One move at a time.</span></h2>
+      <p class="sub">Business availability: 9:00 AM–8:00 PM, Monday–Friday. Saturday and Sunday are closed. This is a focused 3–4 hour work plan inside that window—not a requirement to work all day. Start the blocks when you are ready and take breaks as needed.</p>
 
       <div class="progress-bar"><div class="progress-fill" id="rhythmBar"></div></div>
       <div class="progress-label">
@@ -602,7 +602,7 @@
       <div class="step-list" id="rhythmList"></div>
 
       <div class="rule-box">
-        🥤 <b>The rule for the whole day:</b> one thing at a time. Finish the step, then move. That is how the work stays clean.
+        🥤 <b>Business rules:</b> Sales before styling. Make 3 thoughtful new contacts, complete follow-ups, record every dollar, and finish one customer deliverable. Website or tech adjustments get 15 minutes maximum; put extra ideas in the Parking Lot. When a timer ends, move on. Close by recording progress and choosing tomorrow’s first move.
       </div>
     </section>
   </div>
@@ -735,17 +735,17 @@
     });
   }
 
-  /* DAILY RHYTHM DATA (FROM BRUSH TO CLOSE) */
+  /* DAILY RHYTHM DATA — 3–4 FOCUSED HOURS INSIDE BUSINESS AVAILABILITY */
   const rhythmSteps = [
-    {num:'01', icon:'🪥', title:'Brush my teeth', sub:'Fresh start', detail:'Reset first. No phone spiral, no jumping straight into messages — just a clean start before the day starts.'},
-    {num:'02', icon:'☕', title:'Coffee + water', sub:'Sit down', detail:'Hydrate, breathe, and look at today’s top 3 priorities before opening client chats.'},
-    {num:'03', icon:'🖥️', title:'Open the desk', sub:'Set the shift', detail:'Check messages, proofs, and today’s print/pickup queue. Confirm exact deadlines.'},
-    {num:'04', icon:'🔳', title:'Build + print', sub:'Make it', detail:'Procreate art → QRCode Monkey (scan-tested!) → Canva print layout → laminate & cut clean.'},
-    {num:'05', icon:'📲', title:'Post + connect', sub:'Show up', detail:'Capture photos of finished work, post to @sendandprintgr, and send client updates.'},
-    {num:'06', icon:'🚀', title:'Strategy + bookings', sub:'Build the plan', detail:'Print walk-in proposals on letterhead, follow up with leads, and lock in next week’s orders.'},
-    {num:'07', icon:'🌙', title:'Close the desk', sub:'Clean reset', detail:'File all client PNGs/PDFs into iCloud folders, pack tomorrow’s orders with insert slips, and shut down.'}
+    {num:'01', icon:'☀️', title:'Open the desk + choose today’s win', sub:'9:00–9:15 AM • 15 min', detail:'Get water, open the Command Center, check today’s appointments and deadlines, and choose ONE main win. Do not start scrolling.'},
+    {num:'02', icon:'💵', title:'Money + paperwork first', sub:'9:15–9:45 AM • 30 min', detail:'Open the business envelope or records. Log payments, receipts, expenses, deposits, and anything owed. Match each payment to its order. If there is no transaction, record that there was no activity.'},
+    {num:'03', icon:'🔎', title:'Find qualified leads', sub:'9:45–10:30 AM • 45 min', detail:'Research local businesses that could use QR codes, print materials, or a simple digital presence. Add each good lead to the Lead Tracker with business name, contact path, need, date found, and next step. No endless browsing.'},
+    {num:'04', icon:'📨', title:'Make 3 new business contacts', sub:'10:30–10:50 AM • 20 min', detail:'Send three personalized, respectful introductions or replies to interested prospects. Log who you contacted, where, what you offered, and the follow-up date. Do not spam or send identical blasts.'},
+    {num:'05', icon:'🔁', title:'Follow up with warm leads', sub:'10:50–11:10 AM • 20 min', detail:'Reply to interested people, follow up when promised, answer questions, and move each lead to its next status. If nobody is due, use this block to prepare one useful customer response.'},
+    {num:'06', icon:'🛠️', title:'Complete one customer deliverable', sub:'11:10 AM–12:10 PM • 60 min', detail:'Work on the highest-priority paid order or approved client task. Check links and QR scans, prepare the proof, get written approval before printing, then save files in the correct client folder. One deliverable at a time.'},
+    {num:'07', icon:'📣', title:'Marketing + 15-minute tech limit', sub:'12:10–12:25 PM • 15 min', detail:'Share one real example, helpful tip, or finished-work update and respond to genuine inquiries. Website edits, dashboard styling, and tech fixes stop at 15 minutes. Put new ideas in a Parking Lot instead of opening another project.'},
+    {num:'08', icon:'🌙', title:'Close the desk + set tomorrow up', sub:'12:25–12:40 PM • 15 min', detail:'File customer work, update lead and order statuses, confirm money records are saved, note what got done, move unfinished tasks forward, and write tomorrow’s first action. Then stop. Extra availability is for booked customer needs—not filler work.'}
   ];
-
   let doneRhythm = JSON.parse(localStorage.getItem('ca_rhythm_v1') || '[]');
   function renderRhythm(){
     const list = document.getElementById('rhythmList');

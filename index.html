@@ -12,7 +12,7 @@
   @keyframes rosesFlow{0%{transform:scale(1.03) translate3d(0,0,0)}50%{transform:scale(1.08) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.04) translate3d(1.5%,1%,0)}}
   body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh;padding:14px 12px 48px;background:#ffeef7}
   .wrap{max-width:780px;margin:0 auto}
-  #authGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(43,10,51,.48);backdrop-filter:blur(10px)}
+  #authGate{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(43,10,51,.48);backdrop-filter:blur(10px)}
   .auth-card{width:100%;max-width:400px;background:rgba(255,248,252,.96);border:1.5px solid #f5b8da;border-radius:26px;padding:28px 24px;box-shadow:0 24px 60px rgba(43,10,51,.35);text-align:center}
   .auth-logo{width:92px;height:92px;object-fit:contain;margin:0 auto 10px;display:block}
   .auth-kicker{font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
@@ -59,7 +59,8 @@
   .social-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .social-head strong{font-size:14px;color:var(--purple)}
   .social-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .soc-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:800;border:1px solid var(--line);background:#fff7fb;color:var(--purple)}
+  .soc-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:800;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#ffeef7);color:var(--purple)}
+  .soc-btn.mint-gloss{background:linear-gradient(180deg,#e9fff7,#b8f5de);border-color:#7ce4be}
   .soc-btn svg{width:18px;height:18px;flex-shrink:0}
   .step-list{display:flex;flex-direction:column;gap:9px}
   .step{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:11px;cursor:pointer}
@@ -94,3 +95,212 @@
   .pull-btn{background:linear-gradient(135deg,var(--pink),#d92684);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer}
   .st-btn{background:#fff;border:1px solid var(--line);color:var(--purple);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer}
   .st-btn.active-st{background:var(--purple);color:#fff;border-color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="roses-bg"></div>
+<div class="roses-veil"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-pill">
+      <img src="calogo.png" alt="Consummate Advances Logo">
+      <span>Consummate Advances</span>
+    </div>
+    <div class="top-actions">
+      <a class="book-pill" href="checklist.html">Walk-In Checklist</a>
+      <a class="book-pill" href="celebrate.html">Win Log</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <img class="hero-logo" src="calogo.png" alt="Consummate Advances Crest">
+    <h1>CEO COMMAND CENTER</h1>
+    <div class="sub">Grand Rapids &amp; Wyoming, MI • Local Business Outreach</div>
+    <div class="chips">
+      <a class="chip" href="#leadsTab" onclick="showPanel('leads')">100 Local Leads Directory</a>
+      <a class="chip" href="#walkinTab" onclick="showPanel('walkin')">Field Walk-In Flow</a>
+    </div>
+  </div>
+
+  <div class="emergent-bar">
+    <div class="emergent-info">
+      <h3>Consummate Advances Field Hub</h3>
+      <p>Quick access to your walk-in checklist and celebration tracker.</p>
+    </div>
+    <div class="emergent-btns">
+      <a class="em-btn mint" href="checklist.html">Open Checklist</a>
+      <a class="em-btn pink" href="celebrate.html">Celebrate Wins</a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('leads', this)">Leads (100)</button>
+    <button class="tab" onclick="showPanel('walkin', this)">Walk-In Flow</button>
+    <button class="tab" onclick="showPanel('socials', this)">Socials &amp; Links</button>
+  </div>
+
+  <div id="leads" class="panel active">
+    <div class="card">
+      <div class="kicker">Grand Rapids &amp; Wyoming, MI</div>
+      <div class="title">Target <span>Leads</span></div>
+      <div class="desc">Filter local businesses and track outreach status as you work through your list.</div>
+
+      <div class="pause-banner">
+        <div>
+          <strong>Outreach Mode</strong>
+          <small id="pauseStatusText">Active — Ready for outreach</small>
+        </div>
+        <button class="pause-toggle" id="pauseBtn" onclick="togglePause()">Pause Mode</button>
+      </div>
+
+      <div class="lead-controls">
+        <div class="lead-filters">
+          <button class="f-pill active" onclick="setFilter('all', this)">All</button>
+          <button class="f-pill" onclick="setFilter('Food', this)">Food</button>
+          <button class="f-pill" onclick="setFilter('Beauty', this)">Beauty</button>
+          <button class="f-pill" onclick="setFilter('AutoGymPet', this)">Auto / Gym / Pet</button>
+        </div>
+        <div class="lead-stats" id="leadStats">Showing 0 leads</div>
+      </div>
+
+      <div id="leadsList"></div>
+    </div>
+  </div>
+
+  <div id="walkin" class="panel">
+    <div class="card">
+      <div class="kicker">In-Person Playbook</div>
+      <div class="title">Walk-In <span>Steps</span></div>
+      <div class="desc">Tap each step as you complete it during a local stop.</div>
+      <div class="progress-bar"><div class="progress-fill" id="stepProgress"></div></div>
+      <div class="step-list" id="stepList"></div>
+    </div>
+  </div>
+
+  <div id="socials" class="panel">
+    <div class="card">
+      <div class="kicker">Brand Channels</div>
+      <div class="title">Socials &amp; <span>Pages</span></div>
+      <div class="desc">Quick links to your command center pages and social channels.</div>
+      <div class="social-box">
+        <div class="social-head"><strong>Quick Links</strong></div>
+        <div class="social-links">
+          <a class="soc-btn mint-gloss" href="checklist.html">Checklist</a>
+          <a class="soc-btn" href="celebrate.html">Celebrate</a>
+          <a class="soc-btn mint-gloss" href="#leads" onclick="showPanel('leads')">100 Leads</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="leads.js"></script>
+<script>
+  let currentFilter = 'all';
+  let isPaused = false;
+  const leadStatus = JSON.parse(localStorage.getItem('ca_lead_status') || '{}');
+  const completedSteps = JSON.parse(localStorage.getItem('ca_walkin_steps') || '{}');
+
+  const steps = [
+    { id: 1, ico: '📍', title: 'Arrive & Read the Room', sub: 'Note foot traffic, front desk energy, and current QR/menu setup.' },
+    { id: 2, ico: '👋', title: 'Introduce Consummate Advances', sub: 'Friendly, concise local intro focused on helping owners save time.' },
+    { id: 3, ico: '📱', title: 'Show the Custom Hook', sub: 'Walk through their tailored QR / booking / menu / review angle.' },
+    { id: 4, ico: '✅', title: 'Log Next Step & Follow-Up', sub: 'Mark status below and set a clear follow-up before heading out.' }
+  ];
+
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function setFilter(group, btn) {
+    currentFilter = group;
+    document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderLeads();
+  }
+
+  function togglePause() {
+    isPaused = !isPaused;
+    document.getElementById('pauseBtn').textContent = isPaused ? 'Resume Mode' : 'Pause Mode';
+    document.getElementById('pauseStatusText').textContent = isPaused ? 'Paused — Taking a breather' : 'Active — Ready for outreach';
+  }
+
+  function setLeadStatus(id, status) {
+    if (leadStatus[id] === status) {
+      delete leadStatus[id];
+    } else {
+      leadStatus[id] = status;
+    }
+    localStorage.setItem('ca_lead_status', JSON.stringify(leadStatus));
+    renderLeads();
+  }
+
+  function renderLeads() {
+    const list = document.getElementById('leadsList');
+    const allLeads = Array.isArray(window.CA_LEADS) ? window.CA_LEADS : [];
+    const filtered = currentFilter === 'all' ? allLeads : allLeads.filter(l => l.group === currentFilter);
+    document.getElementById('leadStats').textContent = `Showing ${filtered.length} of ${allLeads.length} leads`;
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="desc">No leads found for this filter yet.</div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(lead => {
+      const st = leadStatus[lead.id] || '';
+      const cardClass = st === 'pitched' ? 'lead-card pitched' : st === 'yes' ? 'lead-card yes-client' : 'lead-card';
+      return `
+        <div class="${cardClass}">
+          <div class="lead-top">
+            <div>
+              <span class="lead-badge">#${lead.id}</span>
+              <span class="lead-name">${lead.name}</span>
+            </div>
+            <span class="lead-cat">${lead.cat}</span>
+          </div>
+          <div class="lead-meta">
+            <div><strong>Address:</strong> ${lead.addr}</div>
+            <div><strong>Angle / Hook:</strong> ${lead.hook}</div>
+          </div>
+          <div class="lead-actions">
+            <button class="st-btn ${st === 'pitched' ? 'active-st' : ''}" onclick="setLeadStatus(${lead.id}, 'pitched')">Pitched</button>
+            <button class="st-btn ${st === 'followup' ? 'active-st' : ''}" onclick="setLeadStatus(${lead.id}, 'followup')">Follow Up</button>
+            <button class="st-btn ${st === 'yes' ? 'active-st' : ''}" onclick="setLeadStatus(${lead.id}, 'yes')">Interested / Yes</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleStep(id) {
+    completedSteps[id] = !completedSteps[id];
+    localStorage.setItem('ca_walkin_steps', JSON.stringify(completedSteps));
+    renderSteps();
+  }
+
+  function renderSteps() {
+    const container = document.getElementById('stepList');
+    const doneCount = steps.filter(s => completedSteps[s.id]).length;
+    document.getElementById('stepProgress').style.width = `${(doneCount / steps.length) * 100}%`;
+    container.innerHTML = steps.map(s => `
+      <div class="step ${completedSteps[s.id] ? 'done' : ''}" onclick="toggleStep(${s.id})">
+        <div class="step-num">0${s.id}</div>
+        <div class="step-ico">${s.ico}</div>
+        <div class="step-body">
+          <strong>${s.title}</strong>
+          <small>${s.sub}</small>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderLeads();
+  renderSteps();
+</script>
+</body>
+</html>
